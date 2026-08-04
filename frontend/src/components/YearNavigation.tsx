@@ -10,13 +10,16 @@ export function YearNavigation({
   currentYear,
   onYearChange,
 }: YearNavigationProps) {
+  const actualYear = new Date().getFullYear();
+  const isNextDisabled = currentYear >= actualYear;
+
   const containerStyle: React.CSSProperties = {
     display: "flex",
     alignItems: "center",
     gap: "16px",
   };
 
-  const buttonStyle: React.CSSProperties = {
+  const buttonStyle = (disabled: boolean): React.CSSProperties => ({
     width: "48px",
     height: "48px",
     display: "flex",
@@ -25,11 +28,12 @@ export function YearNavigation({
     background: "white",
     border: `1px solid ${COLORS.secondary.s04}`,
     borderRadius: "8px",
-    cursor: "pointer",
+    cursor: disabled ? "not-allowed" : "pointer",
+    opacity: disabled ? 0.4 : 1,
     fontSize: "18px",
     color: COLORS.secondary.s08,
     transition: "all 0.2s",
-  };
+  });
 
   const yearStyle: React.CSSProperties = {
     fontSize: "36px",
@@ -42,7 +46,7 @@ export function YearNavigation({
   return (
     <div style={containerStyle}>
       <button
-        style={buttonStyle}
+        style={buttonStyle(false)}
         onClick={() => onYearChange(currentYear - 1)}
         onMouseEnter={(e) => {
           e.currentTarget.style.background = COLORS.secondary.s02;
@@ -57,15 +61,20 @@ export function YearNavigation({
       </button>
       <div style={yearStyle}>{currentYear}</div>
       <button
-        style={buttonStyle}
-        onClick={() => onYearChange(currentYear + 1)}
+        style={buttonStyle(isNextDisabled)}
+        disabled={isNextDisabled}
+        onClick={() => !isNextDisabled && onYearChange(currentYear + 1)}
         onMouseEnter={(e) => {
-          e.currentTarget.style.background = COLORS.secondary.s02;
-          e.currentTarget.style.borderColor = COLORS.secondary.s05;
+          if (!isNextDisabled) {
+            e.currentTarget.style.background = COLORS.secondary.s02;
+            e.currentTarget.style.borderColor = COLORS.secondary.s05;
+          }
         }}
         onMouseLeave={(e) => {
-          e.currentTarget.style.background = "white";
-          e.currentTarget.style.borderColor = COLORS.secondary.s04;
+          if (!isNextDisabled) {
+            e.currentTarget.style.background = "white";
+            e.currentTarget.style.borderColor = COLORS.secondary.s04;
+          }
         }}
       >
         →
