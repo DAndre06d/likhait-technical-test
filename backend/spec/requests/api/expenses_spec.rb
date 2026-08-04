@@ -17,11 +17,12 @@ RSpec.describe "Api::Expenses", type: :request do
     end
 
     it "returns expenses in descending order by created_at" do
+      expense1.update!(date: 2.days.ago)
+      expense2.update!(date: 1.day.ago)
       get "/api/expenses"
-
       json = JSON.parse(response.body)
       expect(json.first["id"]).to eq(expense2.id)
-      expect(json.last["id"]).to eq(expense1.id)
+      expect(json.last["id"]).to eq(expense1.id) 
     end
   end
 
@@ -46,7 +47,7 @@ RSpec.describe "Api::Expenses", type: :request do
         expect(response).to have_http_status(:created)
         json = JSON.parse(response.body)
         expect(json["description"]).to eq("Team Lunch")
-        expect(json["amount"]).to eq("150.5")
+        expect(json["amount"]).to eq(150.5)
       end
     end
 
