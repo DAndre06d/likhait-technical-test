@@ -1,0 +1,25 @@
+current directory: /rails/vendor/bundle/ruby/3.3.0/gems/debug-1.11.0/ext/debug
+/usr/local/bin/ruby extconf.rb
+creating Makefile
+
+current directory: /rails/vendor/bundle/ruby/3.3.0/gems/debug-1.11.0/ext/debug
+make DESTDIR\= sitearchdir\=./.gem.20260804-7-6e9lxh sitelibdir\=./.gem.20260804-7-6e9lxh clean
+make: Warning: File 'Makefile' has modification time 0.015 s in the future
+make: warning:  Clock skew detected.  Your build may be incomplete.
+
+current directory: /rails/vendor/bundle/ruby/3.3.0/gems/debug-1.11.0/ext/debug
+make DESTDIR\= sitearchdir\=./.gem.20260804-7-6e9lxh sitelibdir\=./.gem.20260804-7-6e9lxh
+make: Warning: File 'Makefile' has modification time 0.01 s in the future
+compiling debug.c
+compiling iseq_collector.c
+linking shared-object debug/debug.so
+make: warning:  Clock skew detected.  Your build may be incomplete.
+
+current directory: /rails/vendor/bundle/ruby/3.3.0/gems/debug-1.11.0/ext/debug
+make DESTDIR\= sitearchdir\=./.gem.20260804-7-6e9lxh sitelibdir\=./.gem.20260804-7-6e9lxh install
+make: Warning: File 'debug.so' has modification time 0.014 s in the future
+/usr/bin/install -c -m 0755 debug.so ./.gem.20260804-7-6e9lxh/debug
+make: warning:  Clock skew detected.  Your build may be incomplete.
+
+current directory: /rails/vendor/bundle/ruby/3.3.0/gems/debug-1.11.0/ext/debug
+make DESTDIR\= sitearchdir\=./.gem.20260804-7-6e9lxh sitelibdir\=./.gem.20260804-7-6e9lxh clean
