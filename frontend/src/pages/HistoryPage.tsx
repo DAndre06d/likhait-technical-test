@@ -7,12 +7,18 @@ import CategoryBreakdown from "../components/CategoryBreakdown";
 import { CalendarExpenseTable } from "../components/CalendarExpenseTable";
 import { ExpenseForm } from "../components/ExpenseForm";
 import { Modal, Button } from "../vibes";
+import { CategoryModal } from "../components/CategoryModal";
 import { COLORS } from "../constants/colors";
 
 const HistoryPage: React.FC = () => {
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  // for feature 001 (create category)
+  const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false);
+  const [newCategoryName, setNewCategoryName] = useState("");
+  const [categoryError, setCategoryError] = useState("");
+  const [isSubmittingCategory, setIsSubmittingCategory] = useState(false);
 
   // Get year and month from URL params, default to current date if not provided
   const getInitialYearMonth = () => {
@@ -79,6 +85,27 @@ const HistoryPage: React.FC = () => {
     } catch (error) {
       console.error("Error creating expense:", error);
       throw error;
+    }
+  };
+  // adding of new Category
+  const handleAddCategory = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newCategoryName.trim()) {
+      setCategoryError("Category name cannot be empty");
+      return;
+    }
+
+    try {
+      setIsSubmittingCategory(true);
+      setCategoryError("");
+      await createCategory(newCategoryName.trim());
+      setNewCategoryName("");
+      setIsCategoryModalOpen(false);
+      fetchExpenses();
+    } catch (error: any) {
+      setCategoryError(error.message || "Failed to create category");
+    } finally {
+      setIsSubmittingCategory(false);
     }
   };
 
@@ -148,8 +175,11 @@ const HistoryPage: React.FC = () => {
             onYearChange={handleYearChange}
           />
         </div>
+        <Button variant="secondary" onClick={() => setIsCategoryModalOpen(true)}>
+            Add Category
+        </Button>
         <Button variant="primary" onClick={() => setIsModalOpen(true)}>
-          Add Expense
+            Add Expense
         </Button>
       </div>
 
@@ -189,6 +219,11 @@ const HistoryPage: React.FC = () => {
           onCancel={() => setIsModalOpen(false)}
         />
       </Modal>
+      <CategoryModal
+        isOpen={isCategoryModalOpen}
+        onClose={() => setIsCategoryModalOpen(false)}
+        onCategoryCreated={fetchExpenses}
+      />
     </div>
   );
 };
