@@ -1,0 +1,24 @@
+current directory: /rails/vendor/bundle/ruby/3.3.0/gems/cgi-0.5.0/ext/cgi/escape
+/usr/local/bin/ruby extconf.rb
+creating Makefile
+
+current directory: /rails/vendor/bundle/ruby/3.3.0/gems/cgi-0.5.0/ext/cgi/escape
+make DESTDIR\= sitearchdir\=./.gem.20260804-7-x6unrt sitelibdir\=./.gem.20260804-7-x6unrt clean
+make: Warning: File 'Makefile' has modification time 0.016 s in the future
+make: warning:  Clock skew detected.  Your build may be incomplete.
+
+current directory: /rails/vendor/bundle/ruby/3.3.0/gems/cgi-0.5.0/ext/cgi/escape
+make DESTDIR\= sitearchdir\=./.gem.20260804-7-x6unrt sitelibdir\=./.gem.20260804-7-x6unrt
+make: Warning: File 'Makefile' has modification time 0.012 s in the future
+compiling escape.c
+linking shared-object cgi/escape.so
+make: warning:  Clock skew detected.  Your build may be incomplete.
+
+current directory: /rails/vendor/bundle/ruby/3.3.0/gems/cgi-0.5.0/ext/cgi/escape
+make DESTDIR\= sitearchdir\=./.gem.20260804-7-x6unrt sitelibdir\=./.gem.20260804-7-x6unrt install
+make: Warning: File 'escape.so' has modification time 0.0083 s in the future
+/usr/bin/install -c -m 0755 escape.so ./.gem.20260804-7-x6unrt/cgi
+make: warning:  Clock skew detected.  Your build may be incomplete.
+
+current directory: /rails/vendor/bundle/ruby/3.3.0/gems/cgi-0.5.0/ext/cgi/escape
+make DESTDIR\= sitearchdir\=./.gem.20260804-7-x6unrt sitelibdir\=./.gem.20260804-7-x6unrt clean
