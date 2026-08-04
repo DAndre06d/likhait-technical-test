@@ -1,7 +1,3 @@
-/**
- * Month navigation component
- */
-
 import React from "react";
 import { COLORS } from "../constants/colors";
 
@@ -31,6 +27,15 @@ export function MonthNavigation({
   currentYear,
   onMonthChange,
 }: MonthNavigationProps) {
+  // ⭐️ NEW: Determine actual today's year and month
+  const today = new Date();
+  const actualYear = today.getFullYear();
+  const actualMonth = today.getMonth() + 1; // 1-indexed (8 for August)
+
+  const isNextDisabled =
+    currentYear > actualYear ||
+    (currentYear === actualYear && currentMonth >= actualMonth);
+
   const handlePreviousMonth = () => {
     if (currentMonth === 1) {
       onMonthChange(12, currentYear - 1);
@@ -40,10 +45,12 @@ export function MonthNavigation({
   };
 
   const handleNextMonth = () => {
-    if (currentMonth === 12) {
-      onMonthChange(1, currentYear + 1);
-    } else {
-      onMonthChange(currentMonth + 1, currentYear);
+    if (!isNextDisabled) {
+      if (currentMonth === 12) {
+        onMonthChange(1, currentYear + 1);
+      } else {
+        onMonthChange(currentMonth + 1, currentYear);
+      }
     }
   };
 
@@ -63,13 +70,14 @@ export function MonthNavigation({
     flex: 1,
   };
 
-  const navigationButtonStyle: React.CSSProperties = {
+  const navigationButtonStyle = (disabled: boolean): React.CSSProperties => ({
     padding: "12px 16px",
     fontSize: "16px",
     fontWeight: 500,
     border: "none",
     borderRadius: "8px",
-    cursor: "pointer",
+    cursor: disabled ? "not-allowed" : "pointer",
+    opacity: disabled ? 0.4 : 1,
     transition: "all 0.2s",
     background: COLORS.primary.p05,
     color: "white",
@@ -78,25 +86,32 @@ export function MonthNavigation({
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-  };
-
-  const getMonthButtonStyle = (month: number): React.CSSProperties => ({
-    padding: "12px 20px",
-    fontSize: "16px",
-    fontWeight: 500,
-    border: "none",
-    borderRadius: "8px",
-    cursor: "pointer",
-    transition: "all 0.2s",
-    background: currentMonth === month ? COLORS.primary.p05 : "white",
-    color: currentMonth === month ? "white" : COLORS.secondary.s08,
-    boxShadow: "0 1px 3px rgba(0, 0, 0, 0.1)",
   });
+
+  const getMonthButtonStyle = (month: number): React.CSSProperties => {
+    const isFutureMonth =
+      currentYear > actualYear ||
+      (currentYear === actualYear && month > actualMonth);
+
+    return {
+      padding: "12px 20px",
+      fontSize: "16px",
+      fontWeight: 500,
+      border: "none",
+      borderRadius: "8px",
+      cursor: isFutureMonth ? "not-allowed" : "pointer",
+      opacity: isFutureMonth ? 0.4 : 1,
+      transition: "all 0.2s",
+      background: currentMonth === month ? COLORS.primary.p05 : "white",
+      color: currentMonth === month ? "white" : COLORS.secondary.s08,
+      boxShadow: "0 1px 3px rgba(0, 0, 0, 0.1)",
+    };
+  };
 
   return (
     <div style={wrapperStyle}>
       <button
-        style={navigationButtonStyle}
+        style={navigationButtonStyle(false)}
         onClick={handlePreviousMonth}
         onMouseEnter={(e) => {
           e.currentTarget.style.background = COLORS.primary.p04;
@@ -109,34 +124,49 @@ export function MonthNavigation({
         ←
       </button>
       <div style={containerStyle}>
-        {MONTHS.map((month) => (
-          <button
-            key={month.value}
-            style={getMonthButtonStyle(month.value)}
-            onClick={() => onMonthChange(month.value, currentYear)}
-            onMouseEnter={(e) => {
-              if (currentMonth !== month.value) {
-                e.currentTarget.style.background = COLORS.secondary.s02;
+        {MONTHS.map((month) => {
+          // ⭐️ NEW: Check if month is in the future
+          const isFutureMonth =
+            currentYear > actualYear ||
+            (currentYear === actualYear && month.value > actualMonth);
+
+          return (
+            <button
+              key={month.value}
+              disabled={isFutureMonth} // ⭐️ Disable future month buttons
+              style={getMonthButtonStyle(month.value)}
+              onClick={() =>
+                !isFutureMonth && onMonthChange(month.value, currentYear)
               }
-            }}
-            onMouseLeave={(e) => {
-              if (currentMonth !== month.value) {
-                e.currentTarget.style.background = "white";
-              }
-            }}
-          >
-            {month.label}
-          </button>
-        ))}
+              onMouseEnter={(e) => {
+                if (!isFutureMonth && currentMonth !== month.value) {
+                  e.currentTarget.style.background = COLORS.secondary.s02;
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (!isFutureMonth && currentMonth !== month.value) {
+                  e.currentTarget.style.background = "white";
+                }
+              }}
+            >
+              {month.label}
+            </button>
+          );
+        })}
       </div>
       <button
-        style={navigationButtonStyle}
+        style={navigationButtonStyle(isNextDisabled)}
+        disabled={isNextDisabled} // ⭐️ Disable right arrow for future months
         onClick={handleNextMonth}
         onMouseEnter={(e) => {
-          e.currentTarget.style.background = COLORS.primary.p04;
+          if (!isNextDisabled) {
+            e.currentTarget.style.background = COLORS.primary.p04;
+          }
         }}
         onMouseLeave={(e) => {
-          e.currentTarget.style.background = COLORS.primary.p05;
+          if (!isNextDisabled) {
+            e.currentTarget.style.background = COLORS.primary.p05;
+          }
         }}
         title="Next month"
       >
